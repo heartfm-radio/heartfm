@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HEART FM вЂ” 105,9 FM</title>
-<meta name="description" content="HEART FM вЂ” РѕРЅР»Р°Р№РЅ-РїСЂРёС‘РјРЅРёС‡РµРє. Р’ СЂРёС‚РјРµ СЂРѕРґРЅРѕРіРѕ РіРѕСЂРѕРґР°.">
+<title>HEART FM — 105,9 FM</title>
+<meta name="description" content="HEART FM — онлайн-приёмничек. В ритме родного города.">
 <style>
 /*
 Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
@@ -116,7 +116,7 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-underline-o
 .brand{margin-bottom:clamp(16px,3.5vw,24px)}
 .eyebrow,.dial-label,.listeners,.ticks,.state,.theme-label,.frequency{font:650 .73rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.075em}
 .eyebrow{margin:0 0 7px;color:var(--muted);text-transform:uppercase}
-/* gap Р·Р°РґР°С‘С‚ СЂР°СЃСЃС‚РѕСЏРЅРёРµ РјРµР¶РґСѓ СЃР»РѕРІР°РјРё, letter-spacing вЂ” РјРµР¶РґСѓ Р±СѓРєРІР°РјРё. */
+/* gap задаёт расстояние между словами, letter-spacing — между буквами. */
 .wordmark{display:flex;align-items:baseline;gap:.13em;margin:0;white-space:nowrap;font:400 clamp(1.2rem,9vw,5rem)/1.06 Impact,'Anton',Haettenschweiler,'Arial Narrow Bold',sans-serif}
 .wordmark span{letter-spacing:.032em;-webkit-text-stroke:.008em currentColor}.wordmark .fm{color:var(--accent)}
 .face{display:grid;grid-template-columns:minmax(0,1fr) 27%;gap:13px}
@@ -147,16 +147,16 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-underline-o
 <main>
   <section class="radio" id="player" data-state="idle" aria-labelledby="station">
     <header class="brand">
-      <p class="eyebrow">РѕРЅР»Р°Р№РЅ-РїСЂРёС‘РјРЅРёС‡РµРє</p>
+      <p class="eyebrow">онлайн-приёмничек</p>
       <h1 class="wordmark" id="station" lang="en" aria-label="HEART FM"><span>HEART</span> <span class="fm">FM</span></h1>
     </header>
     <div class="face">
       <div class="dial">
         <div class="dial-top">
-          <span class="dial-label"><span class="lamp" aria-hidden="true"></span>РЎРµР№С‡Р°СЃ РІ СЌС„РёСЂРµ</span>
-          <span class="listeners">РЎР»СѓС€Р°СЋС‚: <strong id="listeners">вЂ”</strong></span>
+          <span class="dial-label"><span class="lamp" aria-hidden="true"></span>Сейчас в эфире</span>
+          <span class="listeners">Слушают: <strong id="listeners">—</strong></span>
         </div>
-        <p class="track" id="track" dir="auto">Р—Р°РіСЂСѓР¶Р°РµРј РґР°РЅРЅС‹Рµ СЌС„РёСЂР°вЂ¦</p>
+        <p class="track" id="track" dir="auto">Загружаем данные эфира…</p>
         <p class="meta" id="meta"></p>
         <div class="scale">
           <span class="frequency">105,9 FM</span>
@@ -171,29 +171,29 @@ button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-underline-o
       <div class="speaker" aria-hidden="true"></div>
     </div>
     <div class="controls">
-      <button class="play" id="play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="icon" d="M5 2.5v15l12-7.5z"/></svg><span id="play-label">РЎР»СѓС€Р°С‚СЊ СЌС„РёСЂ</span></button>
-      <label class="volume" id="volume-control">Р“СЂРѕРјРєРѕСЃС‚СЊ <input id="volume" type="range" min="0" max="100" value="75"></label>
+      <button class="play" id="play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="icon" d="M5 2.5v15l12-7.5z"/></svg><span id="play-label">Слушать эфир</span></button>
+      <label class="volume" id="volume-control">Громкость <input id="volume" type="range" min="0" max="100" value="75"></label>
     </div>
-    <nav class="extras" aria-label="РЎСЃС‹Р»РєРё Рё РєРѕРЅС‚Р°РєС‚С‹ СЃС‚Р°РЅС†РёРё">
-      <a class="link chart" href="https://docs.google.com/forms/d/e/1FAIpQLSeXLI1li1C8l3Ay-u6u1pHFbwgfYJkbAzoqV3KZ6_az8tU0aA/viewform?embedded=true&amp;clckid=61557431" target="_blank" rel="noopener">РҐРёС‚-РїР°СЂР°Рґ в†—</a>
+    <nav class="extras" aria-label="Ссылки и контакты станции">
+      <a class="link chart" href="https://docs.google.com/forms/d/e/1FAIpQLSeXLI1li1C8l3Ay-u6u1pHFbwgfYJkbAzoqV3KZ6_az8tU0aA/viewform?embedded=true&amp;clckid=61557431" target="_blank" rel="noopener">Хит-парад ↗</a>
       <a class="link" href="https://t.me/heartfmradio" target="_blank" rel="noopener">Telegram</a>
-      <a class="link" href="https://vk.com/radio_heartfm" target="_blank" rel="noopener">Р’Рљ</a>
+      <a class="link" href="https://vk.com/radio_heartfm" target="_blank" rel="noopener">ВК</a>
       <a class="link" href="https://max.ru/channel_heartfmradio" target="_blank" rel="noopener">MAX</a>
-      <div class="contact"><a class="link" href="tel:+79030731059">+7 903 073-10-59</a><button class="copy" id="copy" type="button" aria-label="РЎРєРѕРїРёСЂРѕРІР°С‚СЊ РЅРѕРјРµСЂ С‚РµР»РµС„РѕРЅР°" title="РЎРєРѕРїРёСЂРѕРІР°С‚СЊ РЅРѕРјРµСЂ"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="2"/><path d="M5 13H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1"/></svg></button></div>
+      <div class="contact"><a class="link" href="tel:+79030731059">+7 903 073-10-59</a><button class="copy" id="copy" type="button" aria-label="Скопировать номер телефона" title="Скопировать номер"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="2"/><path d="M5 13H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1"/></svg></button></div>
       <p class="notice" id="notice" role="status"></p>
     </nav>
   </section>
   <footer class="footer">
-    <p>Р’ СЂРёС‚РјРµ СЂРѕРґРЅРѕРіРѕ РіРѕСЂРѕРґР°</p>
-    <div class="themes" role="group" aria-label="Р¦РІРµС‚ РєРѕСЂРїСѓСЃР°">
-      <span class="theme-label" aria-hidden="true">РљРѕСЂРїСѓСЃ</span>
-      <button type="button" class="swatch" data-choice="red" style="--swatch:linear-gradient(135deg,#ab2638 50%,#fff7ed 50%)" title="РљСЂР°СЃРЅРѕ-Р±РµР»С‹Р№" aria-label="РљСЂР°СЃРЅРѕ-Р±РµР»С‹Р№" aria-pressed="true"></button>
-      <button type="button" class="swatch" data-choice="walnut" style="--swatch:#936042" title="РћСЂРµС…" aria-label="РћСЂРµС…" aria-pressed="false"></button>
-      <button type="button" class="swatch" data-choice="olive" style="--swatch:#69764b" title="РћР»РёРІРєРѕРІС‹Р№" aria-label="РћР»РёРІРєРѕРІС‹Р№" aria-pressed="false"></button>
-      <button type="button" class="swatch" data-choice="cream" style="--swatch:#e9ceaa" title="РЎР»РёРІРѕС‡РЅС‹Р№" aria-label="РЎР»РёРІРѕС‡РЅС‹Р№" aria-pressed="false"></button>
+    <p>В ритме родного города</p>
+    <div class="themes" role="group" aria-label="Цвет корпуса">
+      <span class="theme-label" aria-hidden="true">Корпус</span>
+      <button type="button" class="swatch" data-choice="red" style="--swatch:linear-gradient(135deg,#ab2638 50%,#fff7ed 50%)" title="Красно-белый" aria-label="Красно-белый" aria-pressed="true"></button>
+      <button type="button" class="swatch" data-choice="walnut" style="--swatch:#936042" title="Орех" aria-label="Орех" aria-pressed="false"></button>
+      <button type="button" class="swatch" data-choice="olive" style="--swatch:#69764b" title="Оливковый" aria-label="Оливковый" aria-pressed="false"></button>
+      <button type="button" class="swatch" data-choice="cream" style="--swatch:#e9ceaa" title="Сливочный" aria-label="Сливочный" aria-pressed="false"></button>
     </div>
   </footer>
-  <noscript><p>Р’РєР»СЋС‡РёС‚Рµ JavaScript РёР»Рё <a href="https://icecast.gtrk22.ru:8443/heartfm">РѕС‚РєСЂРѕР№С‚Рµ Р°СѓРґРёРѕРїРѕС‚РѕРє РЅР°РїСЂСЏРјСѓСЋ</a>.</p></noscript>
+  <noscript><p>Включите JavaScript или <a href="https://icecast.gtrk22.ru:8443/heartfm">откройте аудиопоток напрямую</a>.</p></noscript>
 </main>
 <script>
 'use strict';
@@ -222,8 +222,8 @@ const delays = [2000,5000,10000];
 function render(state,message=''){
   $('player').dataset.state = state;
   $('status').textContent = message;
-  $('announcement').textContent = state === 'live' ? 'Р’РѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёРµ РЅР°С‡Р°Р»РѕСЃСЊ' : message || (state === 'idle' ? 'Р­С„РёСЂ РѕСЃС‚Р°РЅРѕРІР»РµРЅ' : '');
-  $('play-label').textContent = state === 'live' ? 'РћСЃС‚Р°РЅРѕРІРёС‚СЊ' : wanted ? 'РћС‚РјРµРЅРёС‚СЊ' : state === 'error' ? 'РџРѕРІС‚РѕСЂРёС‚СЊ' : 'РЎР»СѓС€Р°С‚СЊ СЌС„РёСЂ';
+  $('announcement').textContent = state === 'live' ? 'Воспроизведение началось' : message || (state === 'idle' ? 'Эфир остановлен' : '');
+  $('play-label').textContent = state === 'live' ? 'Остановить' : wanted ? 'Отменить' : state === 'error' ? 'Повторить' : 'Слушать эфир';
   $('icon').setAttribute('d', wanted ? 'M4 4h12v12H4z' : 'M5 2.5v15l12-7.5z');
 }
 function release(){
@@ -236,11 +236,11 @@ function stop(state='idle',message=''){
 }
 function failed(instance,error){
   if(!wanted || audio !== instance) return;
-  if(error?.name === 'NotAllowedError'){stop('error','Р‘СЂР°СѓР·РµСЂ РЅРµ СЂР°Р·СЂРµС€РёР» Р·Р°РїСѓСЃРє. РќР°Р¶РјРёС‚Рµ В«РџРѕРІС‚РѕСЂРёС‚СЊВ».');return}
+  if(error?.name === 'NotAllowedError'){stop('error','Браузер не разрешил запуск. Нажмите «Повторить».');return}
   release();
-  if(retries >= delays.length){stop('error','РќРµ СѓРґР°Р»РѕСЃСЊ РїРѕРґРєР»СЋС‡РёС‚СЊСЃСЏ Рє СЌС„РёСЂСѓ');return}
+  if(retries >= delays.length){stop('error','Не удалось подключиться к эфиру');return}
   const delay = delays[retries++];
-  render('loading',`РџРµСЂРµРїРѕРґРєР»СЋС‡РµРЅРёРµ С‡РµСЂРµР· ${delay / 1000} СЃРµРє.`);
+  render('loading',`Переподключение через ${delay / 1000} сек.`);
   retryTimer = setTimeout(() => {if(wanted) connect()},delay);
 }
 function connect(){
@@ -253,18 +253,18 @@ function connect(){
     if(!current()) return;
     clearTimeout(watchdog);watchdog = 0;render('live');
   });
-  instance.addEventListener('waiting', () => {if(current()){render('loading','Р–РґС‘Рј Р°СѓРґРёРѕСЃРёРіРЅР°Р»вЂ¦');arm()}});
+  instance.addEventListener('waiting', () => {if(current()){render('loading','Ждём аудиосигнал…');arm()}});
   instance.addEventListener('pause', () => {if(current() && !instance.ended && !instance.error) stop()});
   instance.addEventListener('ended', () => failed(instance));
   instance.addEventListener('error', () => failed(instance));
-  render('loading','РџРѕРґРєР»СЋС‡Р°РµРјСЃСЏ Рє СЌС„РёСЂСѓвЂ¦');
+  render('loading','Подключаемся к эфиру…');
   instance.src = STREAM;arm();
   instance.play().catch(error => failed(instance,error));
 }
 $('play').addEventListener('click', () => {if(wanted){stop();return}wanted = true;retries = 0;connect()});
 volume.addEventListener('input', () => {if(audio && volumeSupported) audio.volume = Number(volume.value)/100;save('volume',volume.value)});
 
-// РњРµС‚Р°РґР°РЅРЅС‹Рµ РЅРµ Р·Р°РІРёСЃСЏС‚ РѕС‚ РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёСЏ. Icecast РґРѕР»Р¶РµРЅ СЂР°Р·СЂРµС€Р°С‚СЊ CORS РґР»СЏ РґРѕРјРµРЅР° СЃР°Р№С‚Р°.
+// Метаданные не зависят от воспроизведения. Icecast должен разрешать CORS для домена сайта.
 const number = new Intl.NumberFormat('ru-RU');
 function matchesMount(source){
   if(typeof source?.listenurl !== 'string') return false;
@@ -281,15 +281,15 @@ async function updateStats(){
     const source = (Array.isArray(raw) ? raw : [raw]).find(matchesMount);
     if(!source) throw new Error('Mount not found');
     const title = typeof source.title === 'string' ? source.title.trim() : '';
-    $('track').textContent = title || 'РќР°Р·РІР°РЅРёРµ С‚СЂРµРєР° РЅРµ РїРµСЂРµРґР°С‘С‚СЃСЏ';
+    $('track').textContent = title || 'Название трека не передаётся';
     const count = source.listeners;
     const parsed = typeof count === 'number' || (typeof count === 'string' && /^\d+$/.test(count.trim())) ? Number(count) : NaN;
-    $('listeners').textContent = Number.isSafeInteger(parsed) && parsed >= 0 ? number.format(parsed) : 'вЂ”';
+    $('listeners').textContent = Number.isSafeInteger(parsed) && parsed >= 0 ? number.format(parsed) : '—';
     $('meta').textContent = '';
   }catch{
-    $('track').textContent = 'РќРµС‚ РґР°РЅРЅС‹С… Рѕ С‚СЂРµРєРµ';
-    $('listeners').textContent = 'вЂ”';
-    $('meta').textContent = 'РЎС‚Р°С‚РёСЃС‚РёРєР° СЌС„РёСЂР° РІСЂРµРјРµРЅРЅРѕ РЅРµРґРѕСЃС‚СѓРїРЅР°';
+    $('track').textContent = 'Нет данных о треке';
+    $('listeners').textContent = '—';
+    $('meta').textContent = 'Статистика эфира временно недоступна';
   }finally{
     clearTimeout(timeout);setTimeout(updateStats,10000);
   }
@@ -298,8 +298,8 @@ updateStats();
 let noticeTimer;
 $('copy').addEventListener('click',async () => {
   clearTimeout(noticeTimer);
-  try{await navigator.clipboard.writeText('+79030731059');$('notice').textContent = 'РќРѕРјРµСЂ СЃРєРѕРїРёСЂРѕРІР°РЅ.'}
-  catch{$('notice').textContent = 'РќРµ СѓРґР°Р»РѕСЃСЊ СЃРєРѕРїРёСЂРѕРІР°С‚СЊ. РњРѕР¶РЅРѕ РІС‹РґРµР»РёС‚СЊ РЅРѕРјРµСЂ РІСЂСѓС‡РЅСѓСЋ.'}
+  try{await navigator.clipboard.writeText('+79030731059');$('notice').textContent = 'Номер скопирован.'}
+  catch{$('notice').textContent = 'Не удалось скопировать. Можно выделить номер вручную.'}
   noticeTimer = setTimeout(() => {$('notice').textContent = ''},4500);
 });
 </script>
