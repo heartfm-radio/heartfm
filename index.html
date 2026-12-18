@@ -1,528 +1,307 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" data-theme="red">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HEART FM</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEART FM вЂ” 105,9 FM</title>
+<meta name="description" content="HEART FM вЂ” РѕРЅР»Р°Р№РЅ-РїСЂРёС‘РјРЅРёС‡РµРє. Р’ СЂРёС‚РјРµ СЂРѕРґРЅРѕРіРѕ РіРѕСЂРѕРґР°.">
 <style>
-:root {
---основной-цвет: #ff0000;
---тёмный-цвет: #880000;
---средний-цвет: #aa0000;
---светлый-цвет: #ff4444;
---фон: #000000;
-}
+/*
+Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 
-body {
-margin: 0;
-background: var(--фон);
-color: var(--основной-цвет);
-font-family: monospace;
-display: flex;
-justify-content: center;
-align-items: center;
-min-height: 100vh;
-transition: all 0.3s ease;
-}
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
 
-.wrapper {
-width: 95%;
-max-width: 600px;
-text-align: center;
-}
 
-.header {
-font-size: 28px;
-letter-spacing: 4px;
-margin-bottom: 20px;
-}
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
 
-.line {
-color: var(--тёмный-цвет);
-margin: 10px 0;
-word-break: break-all;
-}
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
 
-.player-box {
-border: 2px dashed var(--основной-цвет);
-padding: 20px;
-transition: border 0.3s ease;
-}
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
 
-button {
-background: var(--фон);
-color: var(--основной-цвет);
-border: 2px solid var(--основной-цвет);
-padding: 12px 30px;
-font-family: monospace;
-font-size: 16px;
-cursor: pointer;
-transition: all 0.3s ease;
-}
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
 
-button:active {
-background: var(--основной-цвет);
-color: var(--фон);
-}
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
 
-button:disabled {
-opacity: 0.5;
-cursor: not-allowed;
-border-color: var(--средний-цвет);
-color: var(--средний-цвет);
-}
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
 
-.track {
-margin-top: 15px;
-font-size: 14px;
-min-height: 20px;
-color: var(--светлый-цвет);
-}
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
 
-.status {
-margin-top: 8px;
-font-size: 12px;
-color: var(--средний-цвет);
-}
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
 
-/* Стили для счётчика слушателей */
-.listeners-counter {
-margin-top: 10px;
-padding: 8px;
-border: 1px solid var(--тёмный-цвет);
-border-radius: 0;
-font-size: 14px;
-display: flex;
-justify-content: space-between;
-align-items: center;
-background: rgba(0,0,0,0.3);
-}
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
 
-.listeners-label {
-color: var(--тёмный-цвет);
-letter-spacing: 1px;
-}
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
 
-.listeners-value {
-color: var(--основной-цвет);
-font-weight: bold;
-font-size: 18px;
-animation: pulse 2s infinite;
-}
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
 
-.listeners-value span {
-color: var(--светлый-цвет);
-font-size: 12px;
-margin-left: 5px;
-}
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
 
-@keyframes pulse {
-0% { opacity: 0.8; }
-50% { opacity: 1; text-shadow: 0 0 5px var(--основной-цвет); }
-100% { opacity: 0.8; }
-}
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
 
-/* Стили для загрузочной анимации */
-.loading-container {
-margin-top: 15px;
-font-family: monospace;
-line-height: 1.2;
-min-height: 80px;
-display: flex;
-align-items: center;
-justify-content: center;
-width: 100%;
-}
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
 
-.loading-ascii {
-color: var(--светлый-цвет);
-font-size: 18px;
-animation: glow 1.5s infinite alternate;
-text-align: center;
-margin: 0 auto;
-display: inline-block;
-font-weight: bold;
-letter-spacing: 2px;
-}
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
 
-.loading-progress {
-color: var(--основной-цвет);
-font-size: 14px;
-margin-top: 8px;
-letter-spacing: 1px;
-animation: blink 1s infinite;
-}
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
 
-@keyframes glow {
-0% { text-shadow: 0 0 2px var(--светлый-цвет); }
-100% { text-shadow: 0 0 8px var(--основной-цвет); }
-}
-
-@keyframes blink {
-0%, 100% { opacity: 1; }
-50% { opacity: 0.5; }
-}
-
-.chart {
-margin-top: 20px;
-font-size: 14px;
-}
-
-.chart a {
-color: var(--основной-цвет);
-text-decoration: none;
-border-bottom: 1px dotted var(--основной-цвет);
-}
-
-.chart a:hover {
-color: var(--светлый-цвет);
-border-bottom: 1px solid var(--светлый-цвет);
-}
-
-.social {
-margin-top: 20px;
-font-size: 12px;
-color: var(--средний-цвет);
-}
-
-.social a {
-color: var(--средний-цвет);
-text-decoration: none;
-}
-
-.social a:hover {
-color: var(--основной-цвет);
-}
-
-.phone {
-margin-top: 6px;
-font-size: 12px;
-color: var(--тёмный-цвет);
-cursor: pointer;
-}
-
-.phone:hover {
-color: var(--основной-цвет);
-}
-
-.palette {
-margin-top: 15px;
-}
-
-.color-btn {
-display: inline-block;
-width: 18px;
-height: 18px;
-margin: 0 5px;
-cursor: pointer;
-border: 2px solid #222;
-}
-
-.hidden {
-display: none !important;
-}
-
-@media (max-width: 480px) {
-.header { font-size: 20px; }
-button { width: 100%; }
-.loading-ascii { 
-font-size: 14px;
-}
-.loading-progress {
-font-size: 12px;
-}
-.listeners-counter {
-font-size: 12px;
-}
-.listeners-value {
-font-size: 16px;
-}
-}
+*/
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+41,U+45-46,U+48,U+4D,U+52,U+54}
+:root{color-scheme:light;--bg:#f4eae2;--halo:#fff8f1;--paper:#622126;--muted:#712e32;--wood:#fff6e8;--ridge:#b56159;--edge:#77232d;--trim:#a52736;--accent:#a82032;--ink:#fff8ed;--chip:#fffaf2;--grain:#b23f4310;--speaker-hi:#bb5359;--speaker-lo:#792b35}
+:root[data-theme="walnut"]{color-scheme:dark;--bg:#181412;--halo:#513224;--paper:#f9ead4;--muted:#e5cdb3;--wood:#533427;--ridge:#936950;--edge:#281a14;--trim:#79513e;--accent:#f6be79;--ink:#2b180d;--chip:#30231c;--grain:#ecb28516;--speaker-hi:#806252;--speaker-lo:#44342c}
+:root[data-theme="olive"]{color-scheme:dark;--bg:#151914;--halo:#383f26;--paper:#f3edda;--muted:#dad4bd;--wood:#333e2c;--ridge:#747e56;--edge:#1a2118;--trim:#546045;--accent:#dfd58f;--ink:#242412;--chip:#232a1e;--grain:#cddd8e13;--speaker-hi:#667050;--speaker-lo:#303827}
+:root[data-theme="cream"]{--bg:#ede2cf;--halo:#f9f0df;--paper:#3b271e;--muted:#664837;--wood:#dbba91;--ridge:#946647;--edge:#875c40;--trim:#f8ddba;--accent:#853e2d;--ink:#fff4df;--chip:#f9e7ce;--grain:#79462715;--speaker-hi:#a77855;--speaker-lo:#6e4934}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(14px,4vw,44px);background:radial-gradient(ellipse at 50% 15%,var(--halo),var(--bg) 74%);color:var(--paper);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(100%,790px);min-width:0}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-underline-offset:.22em}
+:where(button,a,input):focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.radio{padding:clamp(18px,4.6vw,36px);border:1px solid var(--ridge);border-radius:clamp(20px,4vw,34px);background:repeating-linear-gradient(3deg,transparent 0 6px,var(--grain) 7px,transparent 9px 15px),var(--wood);box-shadow:0 0 0 2px var(--edge),0 18px 48px #25151042,inset 0 0 0 5px var(--trim)}
+.brand{margin-bottom:clamp(16px,3.5vw,24px)}
+.eyebrow,.dial-label,.listeners,.ticks,.state,.theme-label,.frequency{font:650 .73rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.075em}
+.eyebrow{margin:0 0 7px;color:var(--muted);text-transform:uppercase}
+/* gap Р·Р°РґР°С‘С‚ СЂР°СЃСЃС‚РѕСЏРЅРёРµ РјРµР¶РґСѓ СЃР»РѕРІР°РјРё, letter-spacing вЂ” РјРµР¶РґСѓ Р±СѓРєРІР°РјРё. */
+.wordmark{display:flex;align-items:baseline;gap:.13em;margin:0;white-space:nowrap;font:400 clamp(1.2rem,9vw,5rem)/1.06 Impact,'Anton',Haettenschweiler,'Arial Narrow Bold',sans-serif}
+.wordmark span{letter-spacing:.032em;-webkit-text-stroke:.008em currentColor}.wordmark .fm{color:var(--accent)}
+.face{display:grid;grid-template-columns:minmax(0,1fr) 27%;gap:13px}
+.dial{min-width:0;padding:clamp(13px,3vw,24px);border:1px solid #746c55;border-radius:14px;background:radial-gradient(ellipse at 15% 0%,#373c31,#1e2821 72%);box-shadow:inset 0 3px 12px #0009,0 1px 0 var(--ridge);color:#f3e8c9}
+.dial-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
+.dial-label{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;color:#f0d49f}
+.lamp{width:8px;height:8px;border-radius:50%;background:#a59c7e;flex:none}.radio[data-state="live"] .lamp{background:#ffcb82;box-shadow:0 0 5px #ffbd6c,0 0 12px #ff9b4ddd}
+.listeners{letter-spacing:.02em}.listeners strong{color:#ffd093;font-size:.95rem}
+.track{margin:.55em 0 .2em;font:700 clamp(1.17rem,3.6vw,1.7rem)/1.25 Georgia,serif;overflow-wrap:anywhere}
+.meta{margin:0;color:#d5ccb3;font-size:.75rem}.meta:empty{display:none}
+.scale{color:#e6d8b3;margin-top:13px}.frequency{display:block;text-align:right;color:#ffcf92;font-size:.83rem;font-weight:800;margin-bottom:5px;letter-spacing:.045em}
+.ruler{position:relative;height:15px;margin:0 9px;border-bottom:1px solid #bfb48c;background:repeating-linear-gradient(90deg,#bfb48c 0 1px,transparent 1px 5%) left bottom/100% 5px no-repeat}
+.tick{position:absolute;bottom:0;width:1px;height:11px;background:#d9c99b}.needle{position:absolute;left:89.5%;bottom:-3px;width:3px;height:22px;border-radius:4px;transform:translateX(-50%);background:#ffc079;box-shadow:0 0 6px #ffbc75,0 0 12px #ff9c5799}
+.ticks{position:relative;height:1.25rem;margin:5px 9px 0;letter-spacing:0}.ticks span{position:absolute;left:var(--at);transform:translateX(-50%)}
+.state{margin:8px 0 0;color:#f3e8c9;letter-spacing:.035em}.state:empty{margin:0}.radio[data-state="error"] .state{color:#ffb8a6}
+.speaker{min-width:0;border:1px solid var(--ridge);border-radius:14px;background:radial-gradient(circle,#1d1714 1px,transparent 2.4px) 0 0/7px 7px,radial-gradient(circle,#1d1714 1px,transparent 2.4px) 3.5px 3.5px/7px 7px,linear-gradient(145deg,var(--speaker-hi),var(--speaker-lo));box-shadow:inset 0 3px 11px #0008,0 1px 0 var(--ridge)}
+.controls,.extras{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.controls{margin-top:17px;gap:12px 20px}
+.play{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-width:180px;min-height:51px;padding:10px 18px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--ink);font-weight:800;box-shadow:0 3px 0 var(--edge)}.play:hover{filter:brightness(1.08)}.play:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}.play svg{width:17px;height:17px;fill:currentColor}
+.volume{display:flex;align-items:center;gap:9px;padding:7px 11px;border:1px solid var(--ridge);border-radius:9px;background:var(--chip);font-size:.83rem}.volume input{width:clamp(75px,19vw,130px);height:28px;margin:0;accent-color:var(--accent)}.volume[hidden]{display:none}
+.extras{margin-top:16px;padding-top:14px;border-top:1px solid var(--ridge)}.link,.copy{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;border:1px solid var(--ridge);border-radius:8px;background:var(--chip);color:var(--paper);font-size:.85rem}.link:hover,.copy:hover{border-color:var(--accent)}.chart{font-weight:750;color:var(--accent)}.copy{min-width:44px}.copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}.contact{display:flex;gap:6px}.contact .link{white-space:nowrap}.notice{flex-basis:100%;font-size:.8rem;margin:0}.notice:empty{display:none}
+.footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:15px 3px 0;color:var(--muted)}.footer p{margin:0;font:italic 1.12rem Georgia,serif}.themes{display:flex;align-items:center;gap:2px}.theme-label{margin-right:5px}.swatch{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid transparent;border-radius:50%;background:none}.swatch::before{content:"";width:19px;height:19px;background:var(--swatch);border:1px solid var(--ridge);border-radius:50%}.swatch:hover,.swatch[aria-pressed="true"]{border-color:var(--accent)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:540px){.face{grid-template-columns:minmax(0,1fr) 16%;gap:8px}}
+@media(max-width:370px){.face{grid-template-columns:minmax(0,1fr)}.speaker{display:none}.play{width:100%}}
 </style>
 </head>
-
 <body>
-<div class="wrapper">
-
-<div class="header">
------ HEART FM -----
-</div>
-
-<div class="line">
-------------------------------------------------------------
-</div>
-
-<div class="player-box">
-<button id="playBtn">▶ ПУСК</button>
-<div class="track" id="trackName"> -- ожидание сигнала -- </div>
-<!-- Счётчик слушателей -->
-<div class="listeners-counter" id="listenersCounter">
-<span class="listeners-label">СЛУШАЮТ:</span>
-<span class="listeners-value" id="listenersCount">--<span>чел.</span></span>
-</div>
-<div class="status" id="statusLine"></div>
-<!-- Контейнер для анимации загрузки с процентами -->
-<div id="loadingContainer" class="loading-container hidden">
-<div class="loading-ascii" id="loadingPercent"></div>
-<div class="loading-progress" id="loadingText">ЗАГРУЗКА</div>
-</div>
-</div>
-
-<div class="line">
-------------------------------------------------------------
-</div>
-
-<div class="chart">
-<a href="https://docs.google.com/forms/d/e/1FAIpQLSeXLI1li1C8l3Ay-u6u1pHFbwgfYJkbAzoqV3KZ6_az8tU0aA/viewform?embedded=true&clckid=61557431"
-   target="_blank">
-хит-парад
-</a>
-</div>
-
-<div class="social">
-<a href="https://t.me/heartfmradio" target="_blank">телеграм</a> |
-<a href="https://vk.com/radio_heartfm" target="_blank">вк</a> |
-<a href="https://max.ru/channel_heartfmradio" target="_blank">макс</a>
-</div>
-
-<div class="phone" id="phoneCopy">
-+79030731059
-</div>
-
-<!-- Цвет текста -->
-<div class="palette">
-<span id="yellowBtn" class="color-btn" style="background:#ffff00" onclick="сменитьЦвет('жёлтый')"></span>
-<span id="greenBtn" class="color-btn" style="background:#00ff00" onclick="сменитьЦвет('зелёный')"></span>
-<span class="color-btn" style="background:#ff0000" onclick="сменитьЦвет('красный')"></span>
-<span id="whiteBtn" class="color-btn" style="background:#ffffff" onclick="сменитьЦвет('белый')"></span>
-<span class="color-btn" style="background:#ff8800" onclick="сменитьЦвет('оранжевый')"></span>
-<span class="color-btn" style="background:#bb00ff" onclick="сменитьЦвет('фиолетовый')"></span>
-<span id="blackTextBtn" class="color-btn" style="background:#000000" onclick="сменитьЦвет('чёрный')"></span>
-</div>
-
-<!-- Цвет фона -->
-<div class="palette">
-<span class="color-btn" style="background:#000000" onclick="сменитьФон('чёрный')"></span>
-<span class="color-btn" style="background:#f5f5f5" onclick="сменитьФон('светлый')"></span>
-</div>
-
-</div>
-
-<audio id="radio" preload="none">
-<source src="https://icecast.gtrk22.ru:8443/heartfm" type="audio/mpeg">
-</audio>
-
+<main>
+  <section class="radio" id="player" data-state="idle" aria-labelledby="station">
+    <header class="brand">
+      <p class="eyebrow">РѕРЅР»Р°Р№РЅ-РїСЂРёС‘РјРЅРёС‡РµРє</p>
+      <h1 class="wordmark" id="station" lang="en" aria-label="HEART FM"><span>HEART</span> <span class="fm">FM</span></h1>
+    </header>
+    <div class="face">
+      <div class="dial">
+        <div class="dial-top">
+          <span class="dial-label"><span class="lamp" aria-hidden="true"></span>РЎРµР№С‡Р°СЃ РІ СЌС„РёСЂРµ</span>
+          <span class="listeners">РЎР»СѓС€Р°СЋС‚: <strong id="listeners">вЂ”</strong></span>
+        </div>
+        <p class="track" id="track" dir="auto">Р—Р°РіСЂСѓР¶Р°РµРј РґР°РЅРЅС‹Рµ СЌС„РёСЂР°вЂ¦</p>
+        <p class="meta" id="meta"></p>
+        <div class="scale">
+          <span class="frequency">105,9 FM</span>
+          <div class="ruler" aria-hidden="true">
+            <i class="tick" style="left:0%"></i><i class="tick" style="left:20%"></i><i class="tick" style="left:40%"></i><i class="tick" style="left:60%"></i><i class="tick" style="left:80%"></i><i class="tick" style="left:100%"></i><i class="needle"></i>
+          </div>
+          <div class="ticks" aria-hidden="true"><span style="--at:0%">88</span><span style="--at:20%">92</span><span style="--at:40%">96</span><span style="--at:60%">100</span><span style="--at:80%">104</span><span style="--at:100%">108</span></div>
+        </div>
+        <p class="state" id="status"></p>
+        <p class="sr-only" id="announcement" role="status"></p>
+      </div>
+      <div class="speaker" aria-hidden="true"></div>
+    </div>
+    <div class="controls">
+      <button class="play" id="play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="icon" d="M5 2.5v15l12-7.5z"/></svg><span id="play-label">РЎР»СѓС€Р°С‚СЊ СЌС„РёСЂ</span></button>
+      <label class="volume" id="volume-control">Р“СЂРѕРјРєРѕСЃС‚СЊ <input id="volume" type="range" min="0" max="100" value="75"></label>
+    </div>
+    <nav class="extras" aria-label="РЎСЃС‹Р»РєРё Рё РєРѕРЅС‚Р°РєС‚С‹ СЃС‚Р°РЅС†РёРё">
+      <a class="link chart" href="https://docs.google.com/forms/d/e/1FAIpQLSeXLI1li1C8l3Ay-u6u1pHFbwgfYJkbAzoqV3KZ6_az8tU0aA/viewform?embedded=true&amp;clckid=61557431" target="_blank" rel="noopener">РҐРёС‚-РїР°СЂР°Рґ в†—</a>
+      <a class="link" href="https://t.me/heartfmradio" target="_blank" rel="noopener">Telegram</a>
+      <a class="link" href="https://vk.com/radio_heartfm" target="_blank" rel="noopener">Р’Рљ</a>
+      <a class="link" href="https://max.ru/channel_heartfmradio" target="_blank" rel="noopener">MAX</a>
+      <div class="contact"><a class="link" href="tel:+79030731059">+7 903 073-10-59</a><button class="copy" id="copy" type="button" aria-label="РЎРєРѕРїРёСЂРѕРІР°С‚СЊ РЅРѕРјРµСЂ С‚РµР»РµС„РѕРЅР°" title="РЎРєРѕРїРёСЂРѕРІР°С‚СЊ РЅРѕРјРµСЂ"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="2"/><path d="M5 13H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1"/></svg></button></div>
+      <p class="notice" id="notice" role="status"></p>
+    </nav>
+  </section>
+  <footer class="footer">
+    <p>Р’ СЂРёС‚РјРµ СЂРѕРґРЅРѕРіРѕ РіРѕСЂРѕРґР°</p>
+    <div class="themes" role="group" aria-label="Р¦РІРµС‚ РєРѕСЂРїСѓСЃР°">
+      <span class="theme-label" aria-hidden="true">РљРѕСЂРїСѓСЃ</span>
+      <button type="button" class="swatch" data-choice="red" style="--swatch:linear-gradient(135deg,#ab2638 50%,#fff7ed 50%)" title="РљСЂР°СЃРЅРѕ-Р±РµР»С‹Р№" aria-label="РљСЂР°СЃРЅРѕ-Р±РµР»С‹Р№" aria-pressed="true"></button>
+      <button type="button" class="swatch" data-choice="walnut" style="--swatch:#936042" title="РћСЂРµС…" aria-label="РћСЂРµС…" aria-pressed="false"></button>
+      <button type="button" class="swatch" data-choice="olive" style="--swatch:#69764b" title="РћР»РёРІРєРѕРІС‹Р№" aria-label="РћР»РёРІРєРѕРІС‹Р№" aria-pressed="false"></button>
+      <button type="button" class="swatch" data-choice="cream" style="--swatch:#e9ceaa" title="РЎР»РёРІРѕС‡РЅС‹Р№" aria-label="РЎР»РёРІРѕС‡РЅС‹Р№" aria-pressed="false"></button>
+    </div>
+  </footer>
+  <noscript><p>Р’РєР»СЋС‡РёС‚Рµ JavaScript РёР»Рё <a href="https://icecast.gtrk22.ru:8443/heartfm">РѕС‚РєСЂРѕР№С‚Рµ Р°СѓРґРёРѕРїРѕС‚РѕРє РЅР°РїСЂСЏРјСѓСЋ</a>.</p></noscript>
+</main>
 <script>
-// ===== ПЛЕЕР =====
-const аудио = document.getElementById("radio");
-const кнопка = document.getElementById("playBtn");
-const названиеТрека = document.getElementById("trackName");
-const строкаСтатуса = document.getElementById("statusLine");
-const телефон = document.getElementById("phoneCopy");
-const корень = document.documentElement;
-const loadingContainer = document.getElementById("loadingContainer");
-const loadingPercent = document.getElementById("loadingPercent");
-const loadingText = document.getElementById("loadingText");
-const listenersCount = document.getElementById("listenersCount");
-
-let играет = false;
-let loadingInterval = null;
-let loadingTimeout = null;
-let percent = 0;
-
-// Ретро-стили для отображения процентов
-function getPercentAscii(percent) {
-    const bars = Math.floor(percent / 10);
-    const emptyBars = 10 - bars;
-    
-    let fillChar = '█';
-    if (percent > 80) fillChar = '█';
-    else if (percent > 50) fillChar = '▓';
-    else if (percent > 20) fillChar = '▒';
-    else fillChar = '░';
-    
-    const progressBar = fillChar.repeat(bars) + '░'.repeat(emptyBars);
-    let percentStr = percent.toString().padStart(3, ' ');
-    
-    return `[${progressBar}] ${percentStr}%`;
+'use strict';
+const STREAM = 'https://icecast.gtrk22.ru:8443/heartfm';
+const STATS = new URL('/status-json.xsl', STREAM);
+const MOUNT = new URL(STREAM).pathname;
+const $ = id => document.getElementById(id);
+const volume = $('volume');
+const swatches = [...document.querySelectorAll('[data-choice]')];
+function read(key){try{return localStorage.getItem('heartfm.' + key)}catch{return null}}
+function save(key,value){try{localStorage.setItem('heartfm.' + key,value)}catch{}}
+function theme(name){
+  if(!swatches.some(b => b.dataset.choice === name)) name = 'red';
+  document.documentElement.dataset.theme = name;
+  swatches.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.choice === name)));
 }
-
-function startLoadingAnimation() {
-    loadingContainer.classList.remove("hidden");
-    кнопка.disabled = true;
-    
-    percent = 0;
-    loadingPercent.textContent = getPercentAscii(0);
-    
-    loadingInterval = setInterval(() => {
-        percent = Math.min(percent + 1, 99);
-        loadingPercent.textContent = getPercentAscii(percent);
-        
-        if (percent < 30) loadingText.textContent = "СОЕДИНЕНИЕ";
-        else if (percent < 60) loadingText.textContent = "ЗАГРУЗКА";
-        else if (percent < 90) loadingText.textContent = "ПОДГОТОВКА";
-        else loadingText.textContent = "ПОЧТИ ГОТОВО";
-        
-    }, 70);
-    
-    loadingTimeout = setTimeout(() => {
-        stopLoadingAnimation();
-        аудио.play()
-            .then(() => {
-                кнопка.textContent = "■ СТОП";
-                строкаСтатуса.textContent = "-- В ЭФИРЕ --";
-                играет = true;
-            })
-            .catch(error => {
-                console.error("Ошибка воспроизведения:", error);
-                строкаСтатуса.textContent = "-- воспроизведение заблокировано --";
-                кнопка.disabled = false;
-            });
-    }, 7000);
+theme(read('caseTheme'));
+swatches.forEach(b => b.addEventListener('click', () => {theme(b.dataset.choice);save('caseTheme', b.dataset.choice)}));
+const savedVolume = read('volume');
+if(savedVolume !== null && Number.isFinite(Number(savedVolume))) volume.value = Math.max(0, Math.min(100, Number(savedVolume)));
+let volumeSupported = false;
+try{const probe = new Audio();probe.volume=.37;volumeSupported=Math.abs(probe.volume-.37)<.01}catch{}
+$('volume-control').hidden = !volumeSupported;
+let audio = null, wanted = false, retries = 0, watchdog = 0, retryTimer = 0;
+const delays = [2000,5000,10000];
+function render(state,message=''){
+  $('player').dataset.state = state;
+  $('status').textContent = message;
+  $('announcement').textContent = state === 'live' ? 'Р’РѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёРµ РЅР°С‡Р°Р»РѕСЃСЊ' : message || (state === 'idle' ? 'Р­С„РёСЂ РѕСЃС‚Р°РЅРѕРІР»РµРЅ' : '');
+  $('play-label').textContent = state === 'live' ? 'РћСЃС‚Р°РЅРѕРІРёС‚СЊ' : wanted ? 'РћС‚РјРµРЅРёС‚СЊ' : state === 'error' ? 'РџРѕРІС‚РѕСЂРёС‚СЊ' : 'РЎР»СѓС€Р°С‚СЊ СЌС„РёСЂ';
+  $('icon').setAttribute('d', wanted ? 'M4 4h12v12H4z' : 'M5 2.5v15l12-7.5z');
 }
-
-function stopLoadingAnimation() {
-    if (loadingInterval) {
-        clearInterval(loadingInterval);
-        loadingInterval = null;
-    }
-    if (loadingTimeout) {
-        clearTimeout(loadingTimeout);
-        loadingTimeout = null;
-    }
-    loadingContainer.classList.add("hidden");
-    кнопка.disabled = false;
-    percent = 0;
+function release(){
+  clearTimeout(watchdog);watchdog = 0;
+  const old = audio;audio = null;
+  if(old){old.pause();old.removeAttribute('src');old.load()}
 }
+function stop(state='idle',message=''){
+  wanted = false;clearTimeout(retryTimer);release();render(state,message);
+}
+function failed(instance,error){
+  if(!wanted || audio !== instance) return;
+  if(error?.name === 'NotAllowedError'){stop('error','Р‘СЂР°СѓР·РµСЂ РЅРµ СЂР°Р·СЂРµС€РёР» Р·Р°РїСѓСЃРє. РќР°Р¶РјРёС‚Рµ В«РџРѕРІС‚РѕСЂРёС‚СЊВ».');return}
+  release();
+  if(retries >= delays.length){stop('error','РќРµ СѓРґР°Р»РѕСЃСЊ РїРѕРґРєР»СЋС‡РёС‚СЊСЃСЏ Рє СЌС„РёСЂСѓ');return}
+  const delay = delays[retries++];
+  render('loading',`РџРµСЂРµРїРѕРґРєР»СЋС‡РµРЅРёРµ С‡РµСЂРµР· ${delay / 1000} СЃРµРє.`);
+  retryTimer = setTimeout(() => {if(wanted) connect()},delay);
+}
+function connect(){
+  release();
+  const instance = new Audio();audio = instance;
+  if(volumeSupported) instance.volume = Number(volume.value) / 100;
+  const current = () => wanted && audio === instance;
+  const arm = () => {if(!watchdog) watchdog = setTimeout(() => failed(instance),15000)};
+  instance.addEventListener('playing', () => {
+    if(!current()) return;
+    clearTimeout(watchdog);watchdog = 0;render('live');
+  });
+  instance.addEventListener('waiting', () => {if(current()){render('loading','Р–РґС‘Рј Р°СѓРґРёРѕСЃРёРіРЅР°Р»вЂ¦');arm()}});
+  instance.addEventListener('pause', () => {if(current() && !instance.ended && !instance.error) stop()});
+  instance.addEventListener('ended', () => failed(instance));
+  instance.addEventListener('error', () => failed(instance));
+  render('loading','РџРѕРґРєР»СЋС‡Р°РµРјСЃСЏ Рє СЌС„РёСЂСѓвЂ¦');
+  instance.src = STREAM;arm();
+  instance.play().catch(error => failed(instance,error));
+}
+$('play').addEventListener('click', () => {if(wanted){stop();return}wanted = true;retries = 0;connect()});
+volume.addEventListener('input', () => {if(audio && volumeSupported) audio.volume = Number(volume.value)/100;save('volume',volume.value)});
 
-кнопка.addEventListener("click", async () => {
-    if (!играет) {
-        startLoadingAnimation();
-        строкаСтатуса.textContent = "-- соединяемся... --";
-        аудио.load();
-    } else {
-        аудио.pause();
-        кнопка.textContent = "▶ ПУСК";
-        строкаСтатуса.textContent = "-- остановлено --";
-        играет = false;
-        stopLoadingAnimation();
-    }
+// РњРµС‚Р°РґР°РЅРЅС‹Рµ РЅРµ Р·Р°РІРёСЃСЏС‚ РѕС‚ РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёСЏ. Icecast РґРѕР»Р¶РµРЅ СЂР°Р·СЂРµС€Р°С‚СЊ CORS РґР»СЏ РґРѕРјРµРЅР° СЃР°Р№С‚Р°.
+const number = new Intl.NumberFormat('ru-RU');
+function matchesMount(source){
+  if(typeof source?.listenurl !== 'string') return false;
+  try{return new URL(source.listenurl, STREAM).pathname.replace(/\/$/,'') === MOUNT}catch{return false}
+}
+async function updateStats(){
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(),8000);
+  try{
+    const res = await fetch(STATS,{signal:controller.signal,cache:'no-store'});
+    if(!res.ok) throw new Error(`Icecast HTTP ${res.status}`);
+    const data = await res.json();
+    const raw = data?.icestats?.source;
+    const source = (Array.isArray(raw) ? raw : [raw]).find(matchesMount);
+    if(!source) throw new Error('Mount not found');
+    const title = typeof source.title === 'string' ? source.title.trim() : '';
+    $('track').textContent = title || 'РќР°Р·РІР°РЅРёРµ С‚СЂРµРєР° РЅРµ РїРµСЂРµРґР°С‘С‚СЃСЏ';
+    const count = source.listeners;
+    const parsed = typeof count === 'number' || (typeof count === 'string' && /^\d+$/.test(count.trim())) ? Number(count) : NaN;
+    $('listeners').textContent = Number.isSafeInteger(parsed) && parsed >= 0 ? number.format(parsed) : 'вЂ”';
+    $('meta').textContent = '';
+  }catch{
+    $('track').textContent = 'РќРµС‚ РґР°РЅРЅС‹С… Рѕ С‚СЂРµРєРµ';
+    $('listeners').textContent = 'вЂ”';
+    $('meta').textContent = 'РЎС‚Р°С‚РёСЃС‚РёРєР° СЌС„РёСЂР° РІСЂРµРјРµРЅРЅРѕ РЅРµРґРѕСЃС‚СѓРїРЅР°';
+  }finally{
+    clearTimeout(timeout);setTimeout(updateStats,10000);
+  }
+}
+updateStats();
+let noticeTimer;
+$('copy').addEventListener('click',async () => {
+  clearTimeout(noticeTimer);
+  try{await navigator.clipboard.writeText('+79030731059');$('notice').textContent = 'РќРѕРјРµСЂ СЃРєРѕРїРёСЂРѕРІР°РЅ.'}
+  catch{$('notice').textContent = 'РќРµ СѓРґР°Р»РѕСЃСЊ СЃРєРѕРїРёСЂРѕРІР°С‚СЊ. РњРѕР¶РЅРѕ РІС‹РґРµР»РёС‚СЊ РЅРѕРјРµСЂ РІСЂСѓС‡РЅСѓСЋ.'}
+  noticeTimer = setTimeout(() => {$('notice').textContent = ''},4500);
 });
-
-аудио.addEventListener("playing", () => {
-    stopLoadingAnimation();
-    кнопка.textContent = "■ СТОП";
-    строкаСтатуса.textContent = "-- В ЭФИРЕ --";
-    играет = true;
-});
-
-аудио.addEventListener("error", () => {
-    строкаСтатуса.textContent = "-- переподключение... --";
-    stopLoadingAnimation();
-    кнопка.disabled = false;
-    
-    setTimeout(() => {
-        if (играет) {
-            аудио.load();
-            аудио.play();
-        }
-    }, 3000);
-});
-
-// ===== ПОЛУЧЕНИЕ ТРЕКА И СЛУШАТЕЛЕЙ =====
-async function получитьСтатистику() {
-    try {
-        const ответ = await fetch("https://icecast.gtrk22.ru:8443/status-json.xsl");
-        const данные = await ответ.json();
-        let источник = данные.icestats.source;
-        
-        if (Array.isArray(источник)) {
-            источник = источник.find(s => s.listenurl && s.listenurl.includes("heartfm"));
-        }
-        
-        // Обновляем название трека
-        if (источник && источник.title) {
-            названиеТрека.textContent = "> " + источник.title;
-        } else {
-            названиеТрека.textContent = "-- нет данных о треке --";
-        }
-        
-        // Обновляем количество слушателей
-        if (источник && источник.listeners !== undefined) {
-            const слушателей = источник.listeners;
-            listenersCount.innerHTML = слушателей + '<span>чел.</span>';
-            
-            // Анимация при изменении количества
-            listenersCount.style.animation = 'none';
-            listenersCount.offsetHeight; // форсируем reflow
-            listenersCount.style.animation = 'pulse 2s infinite';
-        } else {
-            listenersCount.innerHTML = '?<span>чел.</span>';
-        }
-        
-    } catch (error) {
-        console.error("Ошибка получения статистики:", error);
-        названиеТрека.textContent = "-- сигнал потерян --";
-        listenersCount.innerHTML = '--<span>чел.</span>';
-    }
-}
-
-// Обновляем статистику каждые 10 секунд
-setInterval(получитьСтатистику, 10000);
-получитьСтатистику();
-
-телефон.addEventListener("click", async () => {
-    try {
-        await navigator.clipboard.writeText(телефон.textContent);
-        строкаСтатуса.textContent = "-- номер скопирован --";
-    } catch {
-        строкаСтатуса.textContent = "-- ошибка копирования --";
-    }
-});
-
-// ===== СМЕНА ЦВЕТА =====
-function сменитьЦвет(цвет) {
-    const темы = {
-        'жёлтый': ['#ffff00','#888800','#aaaa00','#ffff66'],
-        'зелёный': ['#00ff00','#008800','#00aa00','#66ff66'],
-        'красный': ['#ff0000','#880000','#aa0000','#ff4444'],
-        'белый': ['#ffffff','#888888','#bbbbbb','#ffffff'],
-        'оранжевый': ['#ff8800','#aa5500','#cc6600','#ffbb66'],
-        'фиолетовый': ['#bb00ff','#660088','#8800aa','#dd66ff'],
-        'чёрный': ['#000000','#222222','#333333','#444444']
-    };
-    const [осн, тёмн, средн, светл] = темы[цвет];
-    корень.style.setProperty('--основной-цвет', осн);
-    корень.style.setProperty('--тёмный-цвет', тёмн);
-    корень.style.setProperty('--средний-цвет', средн);
-    корень.style.setProperty('--светлый-цвет', светл);
-}
-
-// ===== СМЕНА ФОНА =====
-function сменитьФон(тип) {
-    const yellow = document.getElementById("yellowBtn");
-    const green = document.getElementById("greenBtn");
-    const white = document.getElementById("whiteBtn");
-    const blackText = document.getElementById("blackTextBtn");
-
-    if (тип === 'чёрный') {
-        корень.style.setProperty('--фон', '#000000');
-        blackText.classList.add("hidden");
-        yellow.classList.remove("hidden");
-        green.classList.remove("hidden");
-        white.classList.remove("hidden");
-    }
-
-    if (тип === 'светлый') {
-        корень.style.setProperty('--фон', '#f5f5f5');
-        yellow.classList.add("hidden");
-        green.classList.add("hidden");
-        white.classList.add("hidden");
-        blackText.classList.remove("hidden");
-    }
-}
 </script>
-
 </body>
 </html>
